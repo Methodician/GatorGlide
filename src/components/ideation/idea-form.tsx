@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { addIdeaAction, type AddIdeaState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -32,7 +32,7 @@ type IdeaFormProps = {
 };
 
 export function IdeaForm({ onFormSuccess }: IdeaFormProps) {
-  const [state, formAction] = useFormState(addIdeaAction, initialState);
+  const [state, formAction] = useActionState(addIdeaAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
