@@ -24,9 +24,7 @@ const missingConfigError = 'Firebase is not configured correctly. Please check y
 export async function getIdeas(): Promise<Idea[]> {
   // Gracefully handle missing Firebase config
   if (!db) {
-    // We don't log an error here, because this is called on page load
-    // and would show an error to the user before they've had a chance
-    // to configure Firebase. The config file already logs a warning.
+    console.error(missingConfigError);
     return [];
   }
 
@@ -57,7 +55,7 @@ export async function addIdea(
 ) {
   // Gracefully handle missing Firebase config
   if (!db) {
-    return { success: false, error: missingConfigError };
+    return { success: false, error: 'Firebase is not configured correctly. Please check your environment variables.' };
   }
 
   try {
@@ -82,7 +80,7 @@ export async function updateIdea(
 ) {
   // Gracefully handle missing Firebase config
   if (!db) {
-    return { success: false, error: missingConfigError };
+    return { success: false, error: 'Firebase is not configured correctly. Please check your environment variables.' };
   }
   
   try {
