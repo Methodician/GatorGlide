@@ -24,7 +24,9 @@ const missingConfigError = 'Firebase is not configured correctly. Please check y
 export async function getIdeas(): Promise<Idea[]> {
   // Gracefully handle missing Firebase config
   if (!db) {
-    console.error(missingConfigError);
+    // We don't log an error here, because this is called on page load
+    // and would show an error to the user before they've had a chance
+    // to configure Firebase. The config file already logs a warning.
     return [];
   }
 
@@ -67,7 +69,9 @@ export async function addIdea(
     return { success: true, id: docRef.id };
   } catch (error) {
     console.error('Error adding document: ', error);
-    return { success: false, error: 'Failed to add idea.' };
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to add idea.';
+    return { success: false, error: errorMessage };
   }
 }
 
@@ -87,6 +91,8 @@ export async function updateIdea(
     return { success: true };
   } catch (error) {
     console.error('Error updating document: ', error);
-    return { success: false, error: 'Failed to update idea.' };
+    const errorMessage =
+      error instanceof Error ? error.message : 'Failed to update idea.';
+    return { success: false, error: errorMessage };
   }
 }
