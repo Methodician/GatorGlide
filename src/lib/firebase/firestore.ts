@@ -18,8 +18,16 @@ type FirestoreIdea = Omit<Idea, 'id' | 'createdAt'> & {
   createdAt: Timestamp;
 };
 
+const missingConfigError = 'Firebase is not configured correctly. Please check your environment variables.';
+
 // Function to fetch all ideas from Firestore
 export async function getIdeas(): Promise<Idea[]> {
+  // Gracefully handle missing Firebase config
+  if (!db) {
+    console.error(missingConfigError);
+    return [];
+  }
+
   try {
     const ideasCollection = collection(db, IDEAS_COLLECTION);
     const q = query(ideasCollection, orderBy('createdAt', 'desc'));
@@ -45,6 +53,11 @@ export async function getIdeas(): Promise<Idea[]> {
 export async function addIdea(
   idea: Omit<Idea, 'id' | 'createdAt' | 'status'>
 ) {
+  // Gracefully handle missing Firebase config
+  if (!db) {
+    return { success: false, error: missingConfigError };
+  }
+
   try {
     const docRef = await addDoc(collection(db, IDEAS_COLLECTION), {
       ...idea,
@@ -63,6 +76,11 @@ export async function updateIdea(
   id: string,
   data: { title: string; summary: string; status: IdeaStatus }
 ) {
+  // Gracefully handle missing Firebase config
+  if (!db) {
+    return { success: false, error: missingConfigError };
+  }
+  
   try {
     const ideaDoc = doc(db, IDEAS_COLLECTION, id);
     await updateDoc(ideaDoc, data);
