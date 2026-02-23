@@ -50,7 +50,7 @@ export async function addIdeaAction(
     });
 
     if (!result.success) {
-      throw new Error(result.error);
+      return { message: result.error || 'Failed to save idea to the database.' };
     }
 
     revalidatePath('/');
@@ -91,8 +91,9 @@ export async function updateIdeaAction(
   try {
     const { id, ...dataToUpdate } = validatedFields.data;
     const result = await updateIdea(id, dataToUpdate);
+    
     if (!result.success) {
-      throw new Error(result.error);
+      return { message: result.error || 'Failed to update idea in the database.' };
     }
 
     revalidatePath('/');
