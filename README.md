@@ -1,6 +1,6 @@
 # Gator Glide 🐊
 
-Gator Glide is an iterative development management console built with Next.js, Firebase, and Google's Generative AI. It helps you capture, process, and track your ideas from a simple brain dump to a fully documented task.
+Gator Glide is an iterative development management console built with Next.js, Firebase, and Google's Generative AI. It helps you capture, process, and track your ideas from a simple brain dump to a fully documented task. Nifty!
 
 ## ✨ Features
 
